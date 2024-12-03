@@ -36,5 +36,18 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "description": "> In this lesson is introduction to API testing with Jest, mocking. > Jest is a delightful JavaScript Testing Framework with a focus on simplicity",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/STT-VITI-22/stt-pz-3.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/STT-VITI-22/stt-pz-3/issues"
+  },
+  "homepage": "https://github.com/STT-VITI-22/stt-pz-3#readme"
 }

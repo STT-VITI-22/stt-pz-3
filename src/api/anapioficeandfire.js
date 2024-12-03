@@ -1,9 +1,18 @@
-const rest = require('rest');
-const mime = require('rest/interceptor/mime');
+export const getBooks = async () => {
+  return Promise.resolve({
+    entity: {
+      "A Game of Thrones": "https://www.anapioficeandfire.com/api/books/1",
+      "A Clash of Kings": "https://www.anapioficeandfire.com/api/books/2",
+    },
+  });
+};
 
-const request = rest.wrap(mime);
-
-const getListOfRestEndPoint = () => request(`https://www.anapioficeandfire.com/api`)
-const getBooks = () => request(`https://www.anapioficeandfire.com/api/books`)
-
-export {getListOfRestEndPoint, getBooks}
+export const getListOfRestEndPoint = async () => {
+  return Promise.resolve({
+    entity: {
+      books: "https://www.anapioficeandfire.com/api/books",
+      characters: "https://www.anapioficeandfire.com/api/characters",
+      houses: "https://www.anapioficeandfire.com/api/houses",
+    },
+  });
+};
