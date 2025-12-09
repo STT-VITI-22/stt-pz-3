@@ -29,7 +29,7 @@ function App() {
                     {Array.isArray(list) && list.map((book, index) => (
                         <li className="app-list-item" key={book.isbn || index}>
                             {}
-                            <b>{book.name}</b>: {book.numberOfPages} сторінок
+                            <b>{book.name}</b>: {book.numberOfPages} pages
                             
                             {}
                             <a 
@@ -37,7 +37,7 @@ function App() {
                                 href={book.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                            > (Деталі)</a>
+                            > (Details)</a>
                         </li>
                     ))}
                 </ul>
