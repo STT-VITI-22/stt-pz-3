@@ -86,3 +86,39 @@ test('Повертає 404 для неіснуючого дому', async () => 
   const res = await fetch('https://www.anapioficeandfire.com/api/houses/99999'); 
   expect(res.status).toBe(404);
 });
+
+test('API повертає список книг, і список не порожній', async () => {
+  const res = await fetch('https://www.anapioficeandfire.com/api/books');
+  expect(res.status).toBe(200);
+
+  const books = await res.json();
+  expect(Array.isArray(books)).toBe(true);
+  expect(books.length).toBeGreaterThan(0);
+  expect(typeof books[0].name).toBe('string'); 
+});
+
+test('Персонаж має коректні дані ("Jon Snow")', async () => {
+  const res = await fetch('https://www.anapioficeandfire.com/api/characters/583');
+  expect(res.status).toBe(200);
+  
+  const data = await res.json();
+
+  expect(data.name).toBe('Jon Snow');
+  expect(data.gender).toBe('Male');
+  
+  expect(Array.isArray(data.titles)).toBe(true);
+  expect(data.titles).toContain('Lord Commander of the Night\'s Watch');
+});
+
+test('API підтримує фільтрацію домів за регіоном "Dorne"', async () => {
+  const res = await fetch('https://www.anapioficeandfire.com/api/houses?region=Dorne');
+  expect(res.status).toBe(200);
+
+  const houses = await res.json();
+  expect(Array.isArray(houses)).toBe(true);
+  expect(houses.length).toBeGreaterThan(0);
+  
+  houses.forEach(house => {
+    expect(house.region).toBe('Dorne');
+  });
+});
