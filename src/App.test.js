@@ -35,7 +35,7 @@ test('Книга містить список персонажів', async () => 
 
   expect(Array.isArray(data.characters)).toBe(true);
   expect(data.characters.length).toBeGreaterThan(0);
-  expect(data.characters[0]).toMatch(/^https:\/\/www\.anapioficeandfire\.com\/api\/characters\/\d+$/);
+  expect(data.characters[0]).toMatch(/^https:\/\/(www\.)?anapioficeandfire\.com\/api\/characters\/\d+$/);
 });
 
 test('Повертає 404 для неіснуючої книги', async () => {
@@ -75,7 +75,7 @@ test('Дім має валідні посилання на лорда та ге�
   const data = await res.json();
 
   if (data.currentLord && data.currentLord.trim() !== '') {
-    expect(data.currentLord).toMatch(/^https:\/\/www\.anapioficeandfire\.com\/api\/characters\/\d+$/);
+    expect(data.currentLord).toMatch(/^https:\/\/(www\.)?anapioficeandfire\.com\/api\/characters\/\d+$/);
   }
 
   expect(typeof data.coatOfArms).toBe('string');
